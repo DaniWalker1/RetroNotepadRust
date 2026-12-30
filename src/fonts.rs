@@ -163,9 +163,8 @@ const WINDOWS_FONT_CANDIDATES: &[FontCandidate] = &[
     },
 ];
 
-pub const CLASSIC_FONT_SIZES: &[u16] = &[
-    8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72,
-];
+pub const CLASSIC_FONT_SIZES: &[u16] =
+    &[8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72];
 
 #[derive(Debug, Clone)]
 pub struct FontCatalog {
@@ -227,8 +226,10 @@ pub fn install_windows_fonts(ctx: &egui::Context) -> FontCatalog {
 
     // 2. Tipografía monoespaciada por defecto: Consolas
     if let Some(bytes) = read_windows_font("consola.ttf") {
-        defs.font_data
-            .insert("win10_consolas_default".to_owned(), FontData::from_owned(bytes));
+        defs.font_data.insert(
+            "win10_consolas_default".to_owned(),
+            FontData::from_owned(bytes),
+        );
         if let Some(mono) = defs.families.get_mut(&FontFamily::Monospace) {
             mono.insert(0, "win10_consolas_default".to_owned());
         }
@@ -252,7 +253,8 @@ pub fn install_windows_fonts(ctx: &egui::Context) -> FontCatalog {
         if let Some(file) = cand.italic {
             if let Some(bytes) = read_windows_font(file) {
                 let key = format!("editor_{}_italic", cand.family_id);
-                defs.font_data.insert(key.clone(), FontData::from_owned(bytes));
+                defs.font_data
+                    .insert(key.clone(), FontData::from_owned(bytes));
                 defs.families.insert(
                     FontFamily::Name(Arc::from(key.clone())),
                     vec![key, reg_key.clone()],
@@ -265,7 +267,8 @@ pub fn install_windows_fonts(ctx: &egui::Context) -> FontCatalog {
         if let Some(file) = cand.bold {
             if let Some(bytes) = read_windows_font(file) {
                 let key = format!("editor_{}_bold", cand.family_id);
-                defs.font_data.insert(key.clone(), FontData::from_owned(bytes));
+                defs.font_data
+                    .insert(key.clone(), FontData::from_owned(bytes));
                 defs.families.insert(
                     FontFamily::Name(Arc::from(key.clone())),
                     vec![key, reg_key.clone()],
@@ -278,7 +281,8 @@ pub fn install_windows_fonts(ctx: &egui::Context) -> FontCatalog {
         if let Some(file) = cand.bold_italic {
             if let Some(bytes) = read_windows_font(file) {
                 let key = format!("editor_{}_bold_italic", cand.family_id);
-                defs.font_data.insert(key.clone(), FontData::from_owned(bytes));
+                defs.font_data
+                    .insert(key.clone(), FontData::from_owned(bytes));
                 defs.families.insert(
                     FontFamily::Name(Arc::from(key.clone())),
                     vec![key, reg_key.clone()],

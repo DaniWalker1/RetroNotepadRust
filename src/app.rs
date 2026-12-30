@@ -403,7 +403,12 @@ impl NotepadApp {
 
     fn print_document(&mut self) {
         let temp_path = std::env::temp_dir().join("retro_notepad_rust_print.txt");
-        if let Err(err) = write_document(&temp_path, &self.text, DocumentEncoding::Utf8Bom, LineEnding::Windows) {
+        if let Err(err) = write_document(
+            &temp_path,
+            &self.text,
+            DocumentEncoding::Utf8Bom,
+            LineEnding::Windows,
+        ) {
             self.alert = Some(AlertDialogState {
                 title: "Bloc de notas - Imprimir".to_owned(),
                 message: format!("No se pudo preparar el documento para imprimir:\n{err}"),
@@ -619,7 +624,8 @@ impl NotepadApp {
     fn perform_replace_all(&mut self, query: &str, replacement: &str, match_case: bool) {
         let (new_text, count) = replace_all(&self.text, query, replacement, match_case);
         if count > 0 {
-            self.undo.push_atomic(self.text.clone(), self.caret_char_index);
+            self.undo
+                .push_atomic(self.text.clone(), self.caret_char_index);
             self.text = new_text;
             self.previous_text = self.text.clone();
             self.is_modified = true;
@@ -973,13 +979,7 @@ impl NotepadApp {
                     // 3. FORMATO
                     ui.menu_button("Formato", |ui| {
                         ui.set_min_width(195.0);
-                        if win10_menu_item(
-                            ui,
-                            "Ajuste de línea",
-                            "",
-                            true,
-                            Some(self.word_wrap),
-                        ) {
+                        if win10_menu_item(ui, "Ajuste de línea", "", true, Some(self.word_wrap)) {
                             self.word_wrap = !self.word_wrap;
                         }
                         if win10_menu_item(ui, "Fuente...", "", true, None) {
@@ -1166,11 +1166,15 @@ impl NotepadApp {
                 let mut scroll = if word_wrap {
                     ScrollArea::vertical()
                         .id_salt("win10_editor_scroll_wrap")
-                        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
+                        .scroll_bar_visibility(
+                            egui::scroll_area::ScrollBarVisibility::AlwaysVisible,
+                        )
                 } else {
                     ScrollArea::both()
                         .id_salt("win10_editor_scroll_nowrap")
-                        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
+                        .scroll_bar_visibility(
+                            egui::scroll_area::ScrollBarVisibility::AlwaysVisible,
+                        )
                 };
 
                 if let Some(target_line) = self.pending_scroll_line.take() {
@@ -1188,18 +1192,13 @@ impl NotepadApp {
                             bottom: 4.0,
                         })
                         .show(ui, |ui| {
-                            let min_editor_size = Vec2::new(
-                                (avail.x - 22.0).max(120.0),
-                                (avail.y - 22.0).max(120.0),
-                            );
+                            let min_editor_size =
+                                Vec2::new((avail.x - 22.0).max(120.0), (avail.y - 22.0).max(120.0));
 
                             let mut layouter = |ui: &Ui, text_str: &str, wrap_width: f32| {
                                 let mut job = LayoutJob::default();
-                                job.wrap.max_width = if word_wrap {
-                                    wrap_width
-                                } else {
-                                    f32::INFINITY
-                                };
+                                job.wrap.max_width =
+                                    if word_wrap { wrap_width } else { f32::INFINITY };
                                 job.append(
                                     text_str,
                                     0.0,
@@ -1248,10 +1247,8 @@ impl NotepadApp {
 
                             // Detectar edición interactiva del usuario
                             if output.response.changed() && self.text != self.previous_text {
-                                let prev = std::mem::replace(
-                                    &mut self.previous_text,
-                                    self.text.clone(),
-                                );
+                                let prev =
+                                    std::mem::replace(&mut self.previous_text, self.text.clone());
                                 self.undo.push_typing(prev, self.caret_char_index);
                                 self.is_modified = true;
                             }
@@ -1261,13 +1258,7 @@ impl NotepadApp {
                                 ui.set_min_width(210.0);
                                 let has_sel = self.has_selection();
 
-                                if win10_menu_item(
-                                    ui,
-                                    "Deshacer",
-                                    "",
-                                    self.undo.can_undo(),
-                                    None,
-                                ) {
+                                if win10_menu_item(ui, "Deshacer", "", self.undo.can_undo(), None) {
                                     self.perform_undo();
                                 }
                                 win10_menu_separator(ui);

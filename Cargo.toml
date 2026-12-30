@@ -2,7 +2,13 @@
 name = "retro_notepad_rust"
 version = "1.0.0"
 edition = "2021"
+authors = ["DaniWalker1"]
 description = "Copia fiel del Bloc de notas de Windows 10 escrita 100% en Rust seguro (sin unsafe)"
+license = "MIT"
+repository = "https://github.com/DaniWalker1/RetroNotepadRust"
+readme = "README.md"
+keywords = ["notepad", "windows", "egui", "editor", "rust"]
+categories = ["gui", "text-editors"]
 
 [dependencies]
 eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }

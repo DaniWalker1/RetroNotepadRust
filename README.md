@@ -5,6 +5,11 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6.svg)](https://www.microsoft.com/windows)
 [![GUI](https://img.shields.io/badge/GUI-eframe%20%2F%20egui%200.29-4B8BBE.svg)](https://github.com/emilk/egui)
 [![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)](Cargo.toml)
+[![CI](https://github.com/DaniWalker1/RetroNotepadRust/actions/workflows/ci.yml/badge.svg)](https://github.com/DaniWalker1/RetroNotepadRust/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/DaniWalker1/RetroNotepadRust?label=Release)](https://github.com/DaniWalker1/RetroNotepadRust/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **¿Buscas la versión nativa Win32 ultra ligera (< 300 KB)?** Visita [RetroNotepad (C++20 / Win32)](https://github.com/DaniWalker1/RetroNotepad). Esta edición en **Rust** prioriza la seguridad de memoria (`#![forbid(unsafe_code)]`) y la arquitectura multiplataforma de interfaz con `eframe`/`egui`.
 
 **Retro Notepad (Edición Rust)** es una réplica fiel del **Bloc de notas clásico de Windows 10**, escrita **100% en Rust seguro** con `#![forbid(unsafe_code)]` a nivel de crate (cero bloques o funciones `unsafe` en el código fuente del proyecto).
 
@@ -165,3 +170,23 @@ En compilaciones `release` se activa `#![windows_subsystem = "windows"]` para in
 - El crate declara **`#![forbid(unsafe_code)]`** en `src/main.rs`, garantizando en tiempo de compilación que no exista código `unsafe` dentro del código fuente del proyecto.
 - Las operaciones de indexación de texto se realizan sobre índices de caracteres Unicode para evitar *panics* con acentos, emojis o caracteres multibyte.
 - El archivo de configuración local `.cargo/config.toml` se excluye del repositorio mediante `.gitignore` para evitar rutas dependientes de la máquina.
+
+---
+
+## Descargas (Releases)
+
+Los binarios compilados para Windows x64 (`.zip` portable con sumas `SHA256SUMS.txt`) se publican en la sección de [Releases](https://github.com/DaniWalker1/RetroNotepadRust/releases).
+
+---
+
+## Proyectos relacionados
+
+- **[RetroNotepad (C++20 / Win32)](https://github.com/DaniWalker1/RetroNotepad):** implementación nativa 1:1 en C++20 y Win32 API pura (< 300 KB, hardening CFG/CET/ASLR/DEP, tema oscuro y soporte bilingüe).
+
+---
+
+## Licencia
+
+Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+Desarrollado por **DaniWalker1** (2026).

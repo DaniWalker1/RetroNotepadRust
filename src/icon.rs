@@ -102,17 +102,21 @@ pub fn decode_ico(data: &[u8]) -> Option<DecodedIcon> {
 
     match bpp {
         4 => {
-            let palette_len = if colors_used == 0 { 16 } else { colors_used as usize };
+            let palette_len = if colors_used == 0 {
+                16
+            } else {
+                colors_used as usize
+            };
             let palette_bytes = palette_len * 4;
             let palette_slice = img.get(header_size..header_size + palette_bytes)?;
 
             let xor_offset = header_size + palette_bytes;
-            let xor_stride = (((width as usize) * 4 + 31) / 32) * 4;
+            let xor_stride = ((width as usize) * 4).div_ceil(32) * 4;
             let xor_size = xor_stride * (height as usize);
             let xor_data = img.get(xor_offset..xor_offset + xor_size)?;
 
             let and_offset = xor_offset + xor_size;
-            let and_stride = (((width as usize) + 31) / 32) * 4;
+            let and_stride = (width as usize).div_ceil(32) * 4;
             let and_data = img.get(and_offset..);
 
             for y in 0..height as usize {
@@ -148,12 +152,12 @@ pub fn decode_ico(data: &[u8]) -> Option<DecodedIcon> {
         }
         24 => {
             let xor_offset = header_size;
-            let xor_stride = (((width as usize) * 24 + 31) / 32) * 4;
+            let xor_stride = ((width as usize) * 24).div_ceil(32) * 4;
             let xor_size = xor_stride * (height as usize);
             let xor_data = img.get(xor_offset..xor_offset + xor_size)?;
 
             let and_offset = xor_offset + xor_size;
-            let and_stride = (((width as usize) + 31) / 32) * 4;
+            let and_stride = (width as usize).div_ceil(32) * 4;
             let and_data = img.get(and_offset..);
 
             for y in 0..height as usize {
@@ -254,6 +258,6 @@ mod tests {
         assert_eq!(icon.width, 32);
         assert_eq!(icon.height, 32);
         assert_eq!(icon.rgba.len(), 32 * 32 * 4);
-        assert!(icon.rgba.chunks_exact(4).any(|px| px[3] == 255));
+        assert!(icon.rgba.as_chunks::<4>().0.iter().any(|px| px[3] == 255));
     }
 }

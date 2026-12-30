@@ -169,7 +169,12 @@ pub fn equals_query(segment: &str, query: &str, match_case: bool) -> bool {
 
 /// Reemplaza todas las ocurrencias de `query` por `replacement`.
 /// Devuelve `(nuevo_texto, cantidad_reemplazada)`.
-pub fn replace_all(text: &str, query: &str, replacement: &str, match_case: bool) -> (String, usize) {
+pub fn replace_all(
+    text: &str,
+    query: &str,
+    replacement: &str,
+    match_case: bool,
+) -> (String, usize) {
     if text.is_empty() || query.is_empty() {
         return (text.to_owned(), 0);
     }
@@ -235,13 +240,31 @@ mod tests {
     fn find_down_up_and_wrap() {
         let text = "Hola mundo, hola Rust, HOLA notepad";
         let m1 = find_next(text, "hola", 0, 0, false, true, true).unwrap();
-        assert_eq!(m1, SearchMatch { start_char: 0, end_char: 4 });
+        assert_eq!(
+            m1,
+            SearchMatch {
+                start_char: 0,
+                end_char: 4
+            }
+        );
 
         let m2 = find_next(text, "hola", m1.start_char, m1.end_char, false, true, true).unwrap();
-        assert_eq!(m2, SearchMatch { start_char: 12, end_char: 16 });
+        assert_eq!(
+            m2,
+            SearchMatch {
+                start_char: 12,
+                end_char: 16
+            }
+        );
 
         let m3 = find_next(text, "hola", m2.start_char, m2.end_char, false, true, true).unwrap();
-        assert_eq!(m3, SearchMatch { start_char: 23, end_char: 27 });
+        assert_eq!(
+            m3,
+            SearchMatch {
+                start_char: 23,
+                end_char: 27
+            }
+        );
 
         // Wrap around
         let m4 = find_next(text, "hola", m3.start_char, m3.end_char, false, true, true).unwrap();

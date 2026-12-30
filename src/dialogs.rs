@@ -172,18 +172,10 @@ impl Default for FontDialogState {
     }
 }
 
+#[derive(Default)]
 pub struct PageSetupDialogState {
     pub open: bool,
     pub draft: PageSetupConfig,
-}
-
-impl Default for PageSetupDialogState {
-    fn default() -> Self {
-        Self {
-            open: false,
-            draft: PageSetupConfig::default(),
-        }
-    }
 }
 
 #[derive(Debug, Clone)]
@@ -231,16 +223,16 @@ pub fn show_save_confirm_dialog(
                 .show(ui, |ui| {
                     ui.set_min_width(338.0);
                     ui.label(
-                        egui::RichText::new(format!(
-                            "¿Desea guardar los cambios en {doc_name}?"
-                        ))
-                        .font(FontId::proportional(14.0))
-                        .color(Color32::from_rgb(0, 51, 153)),
+                        egui::RichText::new(format!("¿Desea guardar los cambios en {doc_name}?"))
+                            .font(FontId::proportional(14.0))
+                            .color(Color32::from_rgb(0, 51, 153)),
                     );
                 });
 
             // Línea divisoria + barra inferior gris #F0F0F0
-            let sep_rect = ui.allocate_exact_size(Vec2::new(370.0, 1.0), Sense::hover()).0;
+            let sep_rect = ui
+                .allocate_exact_size(Vec2::new(370.0, 1.0), Sense::hover())
+                .0;
             ui.painter()
                 .rect_filled(sep_rect, Rounding::ZERO, WIN10_SEPARATOR);
 
@@ -367,16 +359,8 @@ pub fn show_find_replace_dialog(
                                                 .font(FontId::proportional(11.0)),
                                         );
                                         ui.horizontal(|ui| {
-                                            ui.radio_value(
-                                                &mut state.search_down,
-                                                false,
-                                                "Arriba",
-                                            );
-                                            ui.radio_value(
-                                                &mut state.search_down,
-                                                true,
-                                                "Abajo",
-                                            );
+                                            ui.radio_value(&mut state.search_down, false, "Arriba");
+                                            ui.radio_value(&mut state.search_down, true, "Abajo");
                                         });
                                     });
                                 });
@@ -494,8 +478,9 @@ pub fn show_goto_dialog(
                         if num == 0 || num > state.max_lines {
                             *alert = Some(AlertDialogState {
                                 title: "Bloc de notas - Ir a la línea".to_owned(),
-                                message: "El número de línea es mayor que el número total de líneas."
-                                    .to_owned(),
+                                message:
+                                    "El número de línea es mayor que el número total de líneas."
+                                        .to_owned(),
                                 is_error: false,
                             });
                             state.input = state.max_lines.to_string();
@@ -552,7 +537,8 @@ pub fn show_font_dialog(
                 ui.vertical(|ui| {
                     ui.set_width(185.0);
                     ui.label("Fuente:");
-                    let mut current_name = catalog.display_name(&state.selected_family_id).to_owned();
+                    let mut current_name =
+                        catalog.display_name(&state.selected_family_id).to_owned();
                     let _ = win10_text_input(ui, &mut current_name, 175.0);
 
                     Frame::none()
@@ -568,10 +554,8 @@ pub fn show_font_dialog(
                                     ui.set_min_width(175.0);
                                     for entry in &catalog.entries {
                                         let selected = entry.family_id == state.selected_family_id;
-                                        let fam = catalog.egui_family(
-                                            &entry.family_id,
-                                            FontStyleChoice::Normal,
-                                        );
+                                        let fam = catalog
+                                            .egui_family(&entry.family_id, FontStyleChoice::Normal);
                                         if selectable_list_row(
                                             ui,
                                             &entry.display_name,
@@ -607,8 +591,8 @@ pub fn show_font_dialog(
                                     ui.set_min_width(132.0);
                                     for style in FontStyleChoice::ALL {
                                         let selected = style == state.selected_style;
-                                        let fam = catalog
-                                            .egui_family(&state.selected_family_id, style);
+                                        let fam =
+                                            catalog.egui_family(&state.selected_family_id, style);
                                         if selectable_list_row(
                                             ui,
                                             style.display_name(),
@@ -682,10 +666,12 @@ pub fn show_font_dialog(
                             );
                             let (rect, _) =
                                 ui.allocate_exact_size(Vec2::new(204.0, 56.0), Sense::hover());
-                            ui.painter().rect_filled(rect, Rounding::ZERO, WIN10_DIALOG_BG);
+                            ui.painter()
+                                .rect_filled(rect, Rounding::ZERO, WIN10_DIALOG_BG);
                             let preview_fam = catalog
                                 .egui_family(&state.selected_family_id, state.selected_style);
-                            let preview_px = (f32::from(state.selected_size_pt) * 1.333).clamp(10.0, 44.0);
+                            let preview_px =
+                                (f32::from(state.selected_size_pt) * 1.333).clamp(10.0, 44.0);
                             ui.painter().with_clip_rect(rect).text(
                                 rect.center(),
                                 Align2::CENTER_CENTER,
@@ -726,8 +712,7 @@ fn selectable_list_row(ui: &mut Ui, label: &str, font: FontId, selected: bool) -
     let (rect, response) = ui.allocate_exact_size(Vec2::new(width, 19.0), Sense::click());
     if ui.is_rect_visible(rect) {
         if selected {
-            ui.painter()
-                .rect_filled(rect, Rounding::ZERO, WIN10_ACCENT);
+            ui.painter().rect_filled(rect, Rounding::ZERO, WIN10_ACCENT);
         } else if response.hovered() {
             ui.painter()
                 .rect_filled(rect, Rounding::ZERO, Color32::from_rgb(229, 243, 255));
@@ -847,13 +832,21 @@ pub fn show_page_setup_dialog(
                                         ui.label("Izq.:");
                                         win10_text_input(ui, &mut state.draft.margin_left_mm, 34.0);
                                         ui.label("Der.:");
-                                        win10_text_input(ui, &mut state.draft.margin_right_mm, 34.0);
+                                        win10_text_input(
+                                            ui,
+                                            &mut state.draft.margin_right_mm,
+                                            34.0,
+                                        );
                                         ui.end_row();
 
                                         ui.label("Sup.:");
                                         win10_text_input(ui, &mut state.draft.margin_top_mm, 34.0);
                                         ui.label("Inf.:");
-                                        win10_text_input(ui, &mut state.draft.margin_bottom_mm, 34.0);
+                                        win10_text_input(
+                                            ui,
+                                            &mut state.draft.margin_bottom_mm,
+                                            34.0,
+                                        );
                                         ui.end_row();
                                     });
                             });
@@ -884,7 +877,8 @@ pub fn show_page_setup_dialog(
                         ui.vertical(|ui| {
                             ui.set_width(120.0);
                             ui.label(
-                                egui::RichText::new("Vista previa").font(FontId::proportional(11.0)),
+                                egui::RichText::new("Vista previa")
+                                    .font(FontId::proportional(11.0)),
                             );
                             let (area, _) =
                                 ui.allocate_exact_size(Vec2::new(120.0, 175.0), Sense::hover());
@@ -918,7 +912,10 @@ pub fn show_page_setup_dialog(
                                         inner.width()
                                     };
                                     ui.painter().line_segment(
-                                        [Pos2::new(inner.left(), y), Pos2::new(inner.left() + len, y)],
+                                        [
+                                            Pos2::new(inner.left(), y),
+                                            Pos2::new(inner.left() + len, y),
+                                        ],
                                         Stroke::new(1.5_f32, Color32::from_rgb(175, 175, 175)),
                                     );
                                 }
@@ -1104,7 +1101,8 @@ pub fn show_alert_dialog(ctx: &egui::Context, alert: &mut Option<AlertDialogStat
                         } else {
                             WIN10_ACCENT
                         };
-                        ui.painter().circle_filled(icon_rect.center(), 13.0, badge_color);
+                        ui.painter()
+                            .circle_filled(icon_rect.center(), 13.0, badge_color);
                         ui.painter().text(
                             icon_rect.center(),
                             Align2::CENTER_CENTER,

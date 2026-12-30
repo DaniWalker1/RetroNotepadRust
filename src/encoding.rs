@@ -148,8 +148,8 @@ pub fn encode_bytes(
 
 fn decode_utf16(bytes: &[u8], little_endian: bool) -> String {
     let mut units = Vec::with_capacity(bytes.len() / 2);
-    let mut chunks = bytes.chunks_exact(2);
-    for pair in &mut chunks {
+    let (chunks, _) = bytes.as_chunks::<2>();
+    for pair in chunks {
         let u = if little_endian {
             u16::from_le_bytes([pair[0], pair[1]])
         } else {

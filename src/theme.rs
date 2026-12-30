@@ -1,7 +1,8 @@
 //! Paleta de colores, métricas y controles fieles al Bloc de notas de Windows 10.
 
 use eframe::egui::{
-    self, Color32, FontId, Margin, Rect, Response, Rounding, Sense, Stroke, Style, Ui, Vec2, Visuals,
+    self, Color32, FontId, Margin, Rect, Response, Rounding, Sense, Stroke, Style, Ui, Vec2,
+    Visuals,
 };
 
 pub const WIN10_WHITE: Color32 = Color32::from_rgb(255, 255, 255);
@@ -97,8 +98,12 @@ pub fn apply_windows10_style(ctx: &egui::Context) {
     // Tipografía Segoe UI 9pt (12px) por defecto
     style.text_styles.insert(egui::TextStyle::Body, ui_font());
     style.text_styles.insert(egui::TextStyle::Button, ui_font());
-    style.text_styles.insert(egui::TextStyle::Small, FontId::proportional(11.0));
-    style.text_styles.insert(egui::TextStyle::Heading, FontId::proportional(14.0));
+    style
+        .text_styles
+        .insert(egui::TextStyle::Small, FontId::proportional(11.0));
+    style
+        .text_styles
+        .insert(egui::TextStyle::Heading, FontId::proportional(14.0));
     style
         .text_styles
         .insert(egui::TextStyle::Monospace, FontId::monospace(14.5));
@@ -137,7 +142,13 @@ pub fn configure_editor_scroll_visuals(ui: &mut Ui) {
 }
 
 /// Botón estándar estilo Windows 10 (`#E1E1E1` con borde `#ADADAD`, o resaltado azul si es botón predeterminado).
-pub fn win10_button(ui: &mut Ui, label: &str, width: f32, enabled: bool, is_default: bool) -> Response {
+pub fn win10_button(
+    ui: &mut Ui,
+    label: &str,
+    width: f32,
+    enabled: bool,
+    is_default: bool,
+) -> Response {
     let size = Vec2::new(width, 23.0);
     let (rect, response) = ui.allocate_exact_size(
         size,
